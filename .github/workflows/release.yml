@@ -11,7 +11,7 @@ on:
         default: false
 
 permissions:
-  contents: write
+  contents: read
 
 jobs:
   check:
@@ -32,6 +32,8 @@ jobs:
           fi
       - run: if [ ! -d linux ]; then PLATFORMS=linux bash tool/setup_platforms.sh; fi
       - run: flutter pub get
+      - run: dart format --output=none --set-exit-if-changed .
+      - run: flutter analyze
       - run: flutter test
 
   windows:
@@ -46,7 +48,16 @@ jobs:
         shell: bash
         run: if [ ! -d windows ]; then PLATFORMS=windows bash tool/setup_platforms.sh; fi
       - run: flutter pub get
-      - run: flutter build windows --release
+      # The sqlite3 package downloads a prebuilt library from GitHub during the
+      # build; that download fails now and then ("jwt:expired"), so try 3 times.
+      - name: Build windows
+        shell: bash
+        run: |
+          for attempt in 1 2 3; do
+            flutter build windows --release && exit 0
+            echo "Build attempt $attempt failed"; sleep 20
+          done
+          exit 1
       - run: choco install innosetup -y
       - name: Installer
         shell: pwsh
@@ -67,7 +78,16 @@ jobs:
       - name: Generate the macOS runner if it is not committed
         run: if [ ! -d macos ]; then PLATFORMS=macos bash tool/setup_platforms.sh; fi
       - run: flutter pub get
-      - run: flutter build macos --release
+      # The sqlite3 package downloads a prebuilt library from GitHub during the
+      # build; that download fails now and then ("jwt:expired"), so try 3 times.
+      - name: Build macos
+        shell: bash
+        run: |
+          for attempt in 1 2 3; do
+            flutter build macos --release && exit 0
+            echo "Build attempt $attempt failed"; sleep 20
+          done
+          exit 1
       - run: bash packaging/build_dmg.sh ${{ needs.check.outputs.version }}
       - uses: actions/upload-artifact@v4
         with:
@@ -85,7 +105,16 @@ jobs:
       - run: flutter config --enable-linux-desktop
       - run: if [ ! -d linux ]; then PLATFORMS=linux bash tool/setup_platforms.sh; fi
       - run: flutter pub get
-      - run: flutter build linux --release
+      # The sqlite3 package downloads a prebuilt library from GitHub during the
+      # build; that download fails now and then ("jwt:expired"), so try 3 times.
+      - name: Build linux
+        shell: bash
+        run: |
+          for attempt in 1 2 3; do
+            flutter build linux --release && exit 0
+            echo "Build attempt $attempt failed"; sleep 20
+          done
+          exit 1
       - run: bash packaging/build_deb.sh ${{ needs.check.outputs.version }}
       - name: AppImage
         run: |
@@ -104,6 +133,8 @@ jobs:
     if: startsWith(github.ref, 'refs/tags/v') || inputs.publish == true
     needs: [check, windows, macos, linux]
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
     steps:
       - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
