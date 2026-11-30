@@ -1,11 +1,12 @@
 # Release engineering
 
-**Nothing here has been run.** Follow it on real machines and record results in `PROJECT_STATUS.md`.
+Release guide for maintainers. Platform builds need their own OS; `.github/workflows/release.yml` builds Windows, macOS and Linux on tag.
 
-## 0. One-time project setup
+## 0. Setup
+
+Platform folders are committed. Only if you need to regenerate them: `./tool/setup_platforms.sh` (Git Bash / WSL on Windows).
 
 ```
-./tool/setup_platforms.sh        # Git Bash / WSL on Windows
 flutter pub get
 dart format . && flutter analyze && flutter test
 ```
@@ -56,6 +57,8 @@ android {
 
 Copy `android_overlay/proguard-rules.pro` to `android/app/`.
 
+`android/app/build.gradle.kts` already reads `android/key.properties` and signs the release with it; without that file it falls back to the debug key (never publish such a build).
+
 **Upload keystore** (never commit it or `key.properties`; both are in `.gitignore`):
 
 ```
@@ -72,7 +75,7 @@ flutter build apk --release              # for installing on a device
 
 Install the release APK on a real device or emulator and test: launch, send a request, secure storage, OAuth redirect (intent filter), rotation, Persian UI, R8-stripped code paths. Icons: run `dart run flutter_launcher_icons` (Android adaptive icon and Windows .ico from `assets/branding`) and `dart run flutter_native_splash:create` once after the platform folders exist.
 
-Play listing text and the Data Safety summary are in `docs/PLAY_STORE.md`; the privacy policy is `docs/PRIVACY_POLICY.md` (publish it on a public URL).
+The privacy policy is `docs/PRIVACY_POLICY.md` (publish it on a public URL for the store listing). Data Safety answers: no data collected or shared; data stored only on the device; optional update check contacts GitHub.
 
 ### Startup crash after a release build (R8)
 
@@ -111,9 +114,9 @@ Runtime needs `libsecret-1-0` and a keyring service (GNOME Keyring, KWallet) for
 
 The app calls `https://api.github.com/repos/ghaderi0x/PostBox/releases/latest` once per start (switch: Settings > About). Pre-releases and drafts are never offered. The updater picks the asset by file name (`*setup*.exe`, `*.deb`, `*.AppImage`) and verifies it against `SHA256SUMS.txt`, so keep those names. Installers are not code-signed yet, so Windows SmartScreen will warn; add signing before wide distribution.
 
-### App icon is still the Flutter logo
+### App icons
 
-`flutter create` (run by `tool/setup_platforms.sh`) generates Flutter's default icon. Run `bash tool/apply_icons.sh` once after setup (Android launcher icons, Windows `.ico`, macOS icon set), then commit the changed files. If the `windows/` or `macos/` folders are committed, the release workflow does not regenerate them, so this step must be committed too. On a phone, uninstall the old app so Android refreshes its icon cache.
+The PostBox icons are already committed for every platform. Only if you regenerate the platform folders with `tool/setup_platforms.sh`, run `bash tool/apply_icons.sh` afterwards and commit the result. On a phone, uninstall the old app so Android refreshes its icon cache.
 
 ### Android build error: "compiled against android-33"
 

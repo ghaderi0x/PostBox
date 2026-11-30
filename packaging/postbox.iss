@@ -1,8 +1,8 @@
 ; Inno Setup script for the Windows installer. Build on Windows after
 ; `flutter build windows --release` with Inno Setup 6:
 ;   iscc /DAppVersion=1.0.0 packaging\postbox.iss
-; The release workflow does this on every version tag. Not yet run on a clean
-; machine; the installer is unsigned (SmartScreen will warn).
+; The release workflow does this on every version tag. The installer is unsigned
+; (SmartScreen will warn).
 #define AppName "PostBox"
 #ifndef AppVersion
   #define AppVersion "1.0.0"

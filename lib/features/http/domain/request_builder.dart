@@ -112,7 +112,12 @@ class RequestBuilder {
     var hasBody = false;
     final headers = Map<String, String>.of(real.headers);
     if (real.multipart != null) {
-      final enc = await _encodeMultipart(real.multipart!, vars);
+      final enc = await _encodeMultipart(
+        real.multipart!,
+        vars,
+        settings.maxRequestBytes,
+        settings.maxRequestMb,
+      );
       body = enc.$1;
       hasBody = true;
       headers.removeWhere((k, _) => k.toLowerCase() == 'content-type');
@@ -403,6 +408,8 @@ class RequestBuilder {
   Future<(Uint8List, String)> _encodeMultipart(
     List<KeyValue> parts,
     VariableResolver vars,
+    int maxBytes,
+    int maxMb,
   ) async {
     final rng = Random.secure();
     final boundary =
@@ -419,6 +426,10 @@ class RequestBuilder {
         final file = File(path);
         if (!await file.exists()) {
           throw RequestBuildException('file_missing', path);
+        }
+        // Checked before reading, so a huge file never fills memory.
+        if (out.length + await file.length() > maxBytes) {
+          throw RequestBuildException('request_too_large', '$maxMb');
         }
         final bytes = await file.readAsBytes();
         final name = path.split(RegExp(r'[\\/]')).last;

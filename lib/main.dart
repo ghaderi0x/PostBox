@@ -1,15 +1,33 @@
 import 'dart:io';
+import 'dart:ui' show PlatformDispatcher;
 
 import 'package:flutter/material.dart';
 import 'package:path_provider/path_provider.dart';
 
 import 'app/app.dart';
 import 'app/services.dart';
+import 'core/util/app_log.dart';
 import 'features/workspaces/workspace_registry.dart';
 import 'ui/splash/splash_screen.dart';
 
+/// Errors that escape every other handler. Kept in memory (scrubbed by
+/// [AppLog]) so a crash after start-up leaves a trace instead of vanishing.
+final AppLog crashLog = AppLog();
+
+void _installErrorHandlers() {
+  FlutterError.onError = (FlutterErrorDetails details) {
+    FlutterError.presentError(details);
+    crashLog.error('Flutter error: ${details.exceptionAsString()}');
+  };
+  PlatformDispatcher.instance.onError = (Object error, StackTrace stack) {
+    crashLog.error('Uncaught ${error.runtimeType}: $error');
+    return true;
+  };
+}
+
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  _installErrorHandlers();
   runApp(const PostBoxRoot());
 }
 

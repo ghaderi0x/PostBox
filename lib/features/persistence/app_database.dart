@@ -170,7 +170,7 @@ class AppDatabase {
   }
 
   /// Releases the database file. Used when switching workspaces.
-  void close() => db.dispose();
+  void close() => db.close();
 
   /// Deletes all user data (not the schema).
   void clearAllData() {

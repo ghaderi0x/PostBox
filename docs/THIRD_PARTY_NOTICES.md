@@ -2,22 +2,20 @@
 
 PostBox's own code is MIT licensed (see `LICENSE`).
 
-Packages used at runtime (licences as published on pub.dev; verify with `flutter pub deps` and the in-app licence page, which lists every dependency's full text automatically via Flutter's `LicenseRegistry`):
+**The authoritative list is generated from the dependencies themselves:** the in-app licence page (*Settings → About → Third-party notices*) shows the full licence text of every package and font that is actually bundled, taken from the packages' own `LICENSE` files through Flutter's `LicenseRegistry`. To audit from the command line: `flutter pub deps --style=compact`.
 
-| Package | Licence (expected) |
+## Runtime packages
+
+`flutter`, `flutter_localizations`, `flutter_bloc`, `shared_preferences`, `sqlite3` (bundles SQLite, public domain), `path_provider`, `path`, `flutter_secure_storage`, `url_launcher`, `crypto`, `app_links`, `file_picker`, `desktop_drop`, `http2`, `flutter_widget_from_html_core`.
+
+Development only: `flutter_launcher_icons`, `flutter_native_splash`, `flutter_lints`.
+
+## Fonts (bundled in `assets/fonts`)
+
+All under the SIL Open Font License 1.1; the licence texts sit next to the files.
+
+| Font | Licence file |
 |---|---|
-| flutter, flutter_localizations | BSD-3-Clause |
-| flutter_bloc | MIT |
-| shared_preferences, path_provider, url_launcher | BSD-3-Clause |
-| path, crypto | BSD-3-Clause |
-| sqlite3 (and the bundled SQLite, public domain) | MIT |
-| flutter_secure_storage | BSD-3-Clause |
-| app_links | Apache-2.0 / BSD (check package page) |
-| http2 | BSD-3-Clause (checked in the package repository) |
-| flutter_widget_from_html_core | MIT (checked in the package repository) |
-| flutter_launcher_icons, flutter_native_splash (dev only) | MIT (check the package pages) |
-| file_picker, desktop_drop | MIT (expected; check the package pages before release) |
-
-Fonts (bundled in `assets/fonts`, all SIL Open Font License 1.1; the licence texts are next to the files): Inter 4.1 (`OFL-Inter.txt`), Vazirmatn (`OFL-Vazirmatn.txt`), JetBrains Mono 2.304 (`OFL-JetBrainsMono.txt`).
-
-Before a release, regenerate this list from the lockfile and confirm each licence.
+| Inter 4.1 | `OFL-Inter.txt` |
+| Vazirmatn (and the derived `PostBoxDigits`) | `OFL-Vazirmatn.txt` |
+| JetBrains Mono 2.304 | `OFL-JetBrainsMono.txt` |

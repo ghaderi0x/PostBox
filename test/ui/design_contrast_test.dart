@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:postbox/core/design/presets.dart';
-import 'package:postbox/core/design/tokens.dart';
 import 'package:postbox/features/settings/domain/app_settings.dart';
 
 double contrast(Color a, Color b) {

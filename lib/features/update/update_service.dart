@@ -114,14 +114,19 @@ class UpdateService {
     return false;
   }
 
-  /// Only https links on GitHub's own hosts may be downloaded.
+  /// Only https links to this project's releases (or GitHub's release
+  /// storage hosts they redirect to) may be downloaded.
   static bool isTrustedDownloadUrl(String url) {
     final u = Uri.tryParse(url);
     if (u == null || u.scheme != 'https') return false;
     final h = u.host.toLowerCase();
-    return h == 'github.com' ||
-        h == 'api.github.com' ||
-        h.endsWith('.githubusercontent.com');
+    if (h == 'github.com') {
+      return u.path.toLowerCase().startsWith(
+        '/${repositoryOwner.toLowerCase()}/${repositoryName.toLowerCase()}/',
+      );
+    }
+    return h == 'objects.githubusercontent.com' ||
+        h == 'release-assets.githubusercontent.com';
   }
 
   /// Newest release, or null when offline, rate limited or malformed. Never
@@ -265,8 +270,9 @@ class UpdateService {
       var received = 0;
       try {
         await for (final chunk in res) {
-          if (isCancelled?.call() ?? false)
+          if (isCancelled?.call() ?? false) {
             throw const UpdateException('cancelled');
+          }
           sink.add(chunk);
           hasher.add(chunk);
           received += chunk.length;
@@ -276,8 +282,14 @@ class UpdateService {
         await sink.close();
         hasher.close();
       }
+      // Fail closed: an installer is only offered when the release publishes
+      // its SHA-256 and the download matches it.
       final expected = checksumFor(await _fetchSums(release) ?? '', asset.name);
-      if (expected != null && '${digestSink.value}' != expected) {
+      if (expected == null) {
+        await file.delete();
+        throw const UpdateException('nochecksum');
+      }
+      if ('${digestSink.value}' != expected) {
         await file.delete();
         throw const UpdateException('checksum');
       }

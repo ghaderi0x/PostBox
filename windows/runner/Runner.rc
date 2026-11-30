@@ -89,13 +89,13 @@ BEGIN
     BEGIN
         BLOCK "040904e4"
         BEGIN
-            VALUE "CompanyName", "com.uniqueone" "\0"
-            VALUE "FileDescription", "postbox" "\0"
+            VALUE "CompanyName", "Uniqueone" "\0"
+            VALUE "FileDescription", "PostBox - HTTP API client" "\0"
             VALUE "FileVersion", VERSION_AS_STRING "\0"
-            VALUE "InternalName", "postbox" "\0"
-            VALUE "LegalCopyright", "Copyright (C) 2026 com.uniqueone. All rights reserved." "\0"
+            VALUE "InternalName", "PostBox" "\0"
+            VALUE "LegalCopyright", "Copyright (C) 2026 Uniqueone. MIT licence." "\0"
             VALUE "OriginalFilename", "postbox.exe" "\0"
-            VALUE "ProductName", "postbox" "\0"
+            VALUE "ProductName", "PostBox" "\0"
             VALUE "ProductVersion", VERSION_AS_STRING "\0"
         END
     END

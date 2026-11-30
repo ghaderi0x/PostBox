@@ -1,6 +1,6 @@
-# PostBox Privacy Policy (draft)
+# PostBox Privacy Policy
 
-*Last updated: <date of publication>. Publisher: Uniqueone. Contact: <contact email>.*
+*Last updated: 2026-11-30. Publisher: Uniqueone (A.M Ghaderi). Contact: open an issue at https://github.com/ghaderi0x/PostBox/issues.*
 
 PostBox is an API client that runs entirely on your device.
 
@@ -15,5 +15,3 @@ PostBox is an API client that runs entirely on your device.
 **Children:** PostBox is a developer tool and is not directed at children.
 
 **Changes:** changes to this policy will be published with a new date.
-
-This is a draft for the publisher to review (and have reviewed legally) before publication.

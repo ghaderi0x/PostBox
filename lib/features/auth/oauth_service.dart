@@ -86,7 +86,11 @@ class LoopbackRedirectReceiver implements RedirectReceiver {
     final server = await HttpServer.bind(InternetAddress.loopbackIPv4, 0);
     final completer = Completer<Uri>();
     server.listen((req) async {
-      if (req.uri.path == '/callback') {
+      // A request that carries neither a code nor an error (a probe, a
+      // favicon fetch) must not end the login; the state is checked later.
+      final q = req.uri.queryParameters;
+      final isResult = q.containsKey('code') || q.containsKey('error');
+      if (req.uri.path == '/callback' && isResult) {
         req.response
           ..statusCode = HttpStatus.ok
           ..headers.contentType = ContentType.html

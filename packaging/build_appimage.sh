@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Builds an AppImage from the Flutter Linux bundle. Unverified: needs
+# Builds an AppImage from the Flutter Linux bundle. Built by the release workflow; needs
 # appimagetool (https://github.com/AppImage/appimagetool) on PATH, run on Linux
 # after `flutter build linux --release`. libsecret must exist on the target.
 set -euo pipefail

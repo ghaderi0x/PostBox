@@ -233,13 +233,26 @@ CurlImport parseCurl(String command) {
           final eq = f.indexOf('=');
           if (eq > 0) {
             final v = f.substring(eq + 1);
-            form.add(
-              KeyValue(
-                key: f.substring(0, eq),
-                value: v.startsWith('@') ? v.substring(1) : v,
-                isFile: v.startsWith('@'),
-              ),
-            );
+            if (v.startsWith('@')) {
+              // Never import a local path from pasted text (see postman.dart).
+              notes.add(
+                ImportNote(
+                  NoteLevel.warning,
+                  'File "${v.substring(1)}" was not attached; choose the file '
+                  'again to enable the field.',
+                ),
+              );
+              form.add(
+                KeyValue(
+                  key: f.substring(0, eq),
+                  value: '',
+                  enabled: false,
+                  isFile: true,
+                ),
+              );
+            } else {
+              form.add(KeyValue(key: f.substring(0, eq), value: v));
+            }
           }
         }
       case '-u':

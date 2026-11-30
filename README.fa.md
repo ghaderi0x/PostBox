@@ -1,144 +1,240 @@
-<div dir="rtl">
-
 <p align="center">
-  <img src="assets/branding/banner.svg" alt="PostBox" width="100%">
+  <img src="assets/branding/banner.svg" alt="PostBox: کلاینت سریع و خصوصی برای API" width="100%">
 </p>
 
 <p align="center">
   <a href="https://github.com/ghaderi0x/PostBox/releases/latest"><img alt="آخرین نسخه" src="https://img.shields.io/github/v/release/ghaderi0x/PostBox?style=for-the-badge&color=FF6A3D&labelColor=1B1611"></a>
   <a href="https://github.com/ghaderi0x/PostBox/actions/workflows/ci.yml"><img alt="CI" src="https://img.shields.io/github/actions/workflow/status/ghaderi0x/PostBox/ci.yml?style=for-the-badge&label=CI&labelColor=1B1611"></a>
-  <a href="LICENSE"><img alt="MIT" src="https://img.shields.io/badge/licence-MIT-FF6A3D?style=for-the-badge&labelColor=1B1611"></a>
-  <img alt="Platforms" src="https://img.shields.io/badge/Android%20%C2%B7%20Windows%20%C2%B7%20Linux%20%C2%B7%20macOS-444?style=for-the-badge&labelColor=1B1611">
+  <a href="https://github.com/ghaderi0x/PostBox/releases"><img alt="دانلودها" src="https://img.shields.io/github/downloads/ghaderi0x/PostBox/total?style=for-the-badge&color=FF6A3D&labelColor=1B1611"></a>
+  <a href="LICENSE"><img alt="لایسنس MIT" src="https://img.shields.io/badge/licence-MIT-FF6A3D?style=for-the-badge&labelColor=1B1611"></a>
+</p>
+
+<h3 align="center">درخواست بفرست. پاسخ رو بررسی کن. همه‌چیز روی دستگاه خودت بمونه.</h3>
+
+<p align="center">
+  PostBox یک کلاینت <b>رایگان و متن‌باز</b> برای تست API در <b>ویندوز، مک، لینوکس و اندروید</b> است.<br>
+  بدون حساب کاربری، بدون ابر، بدون ردیابی؛ فقط یک ابزار سریع که به داده‌ی شما احترام می‌گذارد.
 </p>
 
 <p align="center">
   <a href="README.md">English</a> · <b>فارسی</b>
-  &nbsp;|&nbsp;
-  <a href="#-دانلود">دانلود</a> ·
-  <a href="#-قابلیت‌ها">قابلیت‌ها</a> ·
-  <a href="#-ساخت-از-روی-سورس">ساخت</a> ·
-  <a href="docs/fa/RELEASE.md">راهنمای انتشار</a> ·
-  <a href="CHANGELOG.md">تغییرات</a>
 </p>
 
 <p align="center">
-  <img src="docs/media/demo.gif" alt="دمو" width="860">
+  <a href="#-دانلود"><b>⬇ دانلود</b></a> &nbsp;·&nbsp;
+  <a href="#-چرا-postbox">چرا PostBox</a> &nbsp;·&nbsp;
+  <a href="#-امکانات">امکانات</a> &nbsp;·&nbsp;
+  <a href="#-پرسش‌های-متداول">پرسش‌های متداول</a> &nbsp;·&nbsp;
+  <a href="DEVELOPERS.md">مخصوص برنامه‌نویس‌ها (English) ←</a>
 </p>
 
-## چرا پست‌باکس؟
+<p align="center">
+  <img src="docs/media/demo.gif" alt="PostBox در عمل" width="880">
+</p>
 
-پست‌باکس یک **کلاینت HTTP رایگان و متن‌باز** است که کاملاً روی دستگاه شما اجرا می‌شود. درخواست بفرستید، پاسخ را بررسی کنید، مجموعه‌ها را سازمان بدهید و تست اجرا کنید؛ بدون ساخت حساب کاربری، بدون ابر و بدون ارسال داده‌های‌تان به جایی.
+<p align="center">
+  <img src="docs/screenshots/hero-desktop-dark.png" alt="PostBox روی دسکتاپ با تم تیره" width="880">
+</p>
 
-| | |
-|---|---|
-| **محلی‌محور** | مجموعه‌ها، تاریخچه، محیط‌ها و کوکی‌ها در یک پایگاه داده روی دستگاه شما می‌مانند. بدون حساب، بدون سرور همگام‌سازی، بدون تله‌متری. |
-| **حریم خصوصی** | رمزها در کیف‌کلید سیستم نگهداری می‌شوند، در رابط پنهان‌اند و مگر بخواهید در خروجی نمی‌آیند. |
-| **مناسب پاسخ‌های بزرگ** | برنامه Flutter بومی است و پاسخ‌های طولانی با نمای خطی مجازی نمایش داده می‌شوند. |
-| **همه‌جا** | یک کد برای اندروید، ویندوز، لینوکس و macOS با چیدمانی که با گوشی و دسکتاپ سازگار می‌شود. |
-| **دوزبانه واقعی** | فارسی و انگلیسی با راست‌به‌چپ کامل و ارقام فارسی اختیاری. |
-
-## ✨ قابلیت‌ها
-
-**درخواست‌ها**
-- همه متدهای HTTP و متد سفارشی، پارامتر و هدر با کلید روشن/خاموش
-- بدنه: JSON، متن، فرم، چندبخشی، فایل باینری، GraphQL
-- SSE و وب‌سوکت
-- HTTP/2 (اختیاری)، کوکی، ریدایرکت، مهلت زمانی، پروکسی
-- CA سفارشی، گواهی کلاینت (mTLS) و بازرسی گواهی
-
-**احراز هویت**
-- Basic، Bearer، کلید API
-- OAuth 2.0 با Authorization Code و PKCE همراه تمدید توکن
-- ارث‌بری احراز هویت و هدرها از پوشه یا مجموعه
-
-**سازمان‌دهی**
-- مجموعه، پوشه، علاقه‌مندی، الگو و جست‌وجو
-- چند فضای کاری، هرکدام با پایگاه داده خودش
-- تب‌های قابل جابه‌جایی؛ تب‌های باز پس از راه‌اندازی دوباره برمی‌گردند
-
-**پاسخ‌ها**
-- نمای مرتب، خام و تفاوت؛ درخت JSON با کپی JSONPath
-- وضعیت، زمان، حجم، هدرها، کوکی‌ها و خط زمانی
-- **نمودارها:** نمودار آبشاری زمان‌بندی، نتایج اجراگر و صفحه **آمار و نمودار** (نتیجه‌ها، زمان پاسخ، متدها، کندترین مسیرها)
-- ذخیره در فایل و کپی به‌صورت cURL
-
-**تست و خودکارسازی**
-- ادعا روی وضعیت، هدر، بدنه، JSONPath و مدت
-- متغیرهای سراسری، مجموعه، پوشه، درخواست، محیط و زمان اجرا
-- زنجیره‌سازی، زبان اسکریپت کوچک داخلی، اجراگر مجموعه با تکرار، اجرای موازی و فایل داده CSV/JSON
-- گزارش Markdown و JSON
-
-**درون‌ریزی و برون‌بری**
-- درون‌ریزی cURL، Postman، PostBox و OpenAPI-JSON
-- برون‌بری cURL، Postman و PostBox
-
-**ظاهر:** شش تم (از جمله کنتراست بالا)، رنگ تاکید دلخواه، تراکم راحت یا فشرده، اندازه متن، کاهش حرکت، پالت فرمان (<kbd>Ctrl</kbd>+<kbd>K</kbd>) و میان‌برهای قابل تغییر در دسکتاپ.
-
-## 📦 دانلود
-
-آخرین نسخه را از **[GitHub Releases](https://github.com/ghaderi0x/PostBox/releases/latest)** بگیرید. برای راستی‌آزمایی، فایل `SHA256SUMS.txt` همان‌جاست.
-
-| پلتفرم | فایل | توضیح |
-|---|---|---|
-| **ویندوز** ۱۰/۱۱ | `PostBox-<version>-windows-setup.exe` | نصب‌کننده. فعلاً امضا نشده؛ اگر SmartScreen هشدار داد *More info ← Run anyway* را بزنید. |
-| **macOS** | `PostBox-<version>-macos.dmg` | برنامه را به *Applications* بکشید. هنوز notarize نشده؛ بار اول روی آن راست‌کلیک و *Open* را بزنید. |
-| **لینوکس** (دبیان/اوبونتو) | `postbox_<version>_amd64.deb` | `sudo apt install ./postbox_<version>_amd64.deb` |
-| **لینوکس** (همه) | `PostBox-<version>-x86_64.AppImage` | `chmod +x PostBox-*.AppImage && ./PostBox-*.AppImage` |
-| **اندروید** | `PostBox-<version>.apk` | در **مایکت** و **کافه‌بازار** هم هست. |
-
-برای ذخیره رمزها در لینوکس به یک سرویس keyring (GNOME Keyring یا KWallet) نیاز است.
-
-### به‌روزرسانی
-
-هنگام اجرا، پست‌باکس از GitHub Releases همین مخزن آخرین نسخه را می‌پرسد. اگر نسخه جدیدی باشد، کارتی با تازه‌ها و دکمه‌های **به‌روزرسانی**، **بعداً** و **رد کردن این نسخه** نشان داده می‌شود. در ویندوز، لینوکس و macOS نصب‌کننده داخل برنامه دانلود و با `SHA256SUMS.txt` بررسی می‌شود؛ در اندروید کارت، مایکت یا بازار را باز می‌کند. می‌توانید این بررسی را در **تنظیمات ← درباره** خاموش کنید؛ تنها اتصالی است که پست‌باکس بدون درخواست شما برقرار می‌کند.
-
-## 🛠 ساخت از روی سورس
-
-به [Flutter SDK](https://docs.flutter.dev/get-started/install) نسخه ۳٫۳۵ یا بالاتر نیاز دارید.
-
-</div>
-
-```bash
-git clone https://github.com/ghaderi0x/PostBox.git
-cd PostBox
-
-./tool/setup_platforms.sh          # ساخت پروژه‌های android/windows/linux/macos
-flutter pub get
-dart format . && flutter analyze && flutter test
-
-flutter run -d windows             # یا linux، macos یا دستگاه اندروید
-```
+---
 
 <div dir="rtl">
 
-با `PLATFORMS=linux ./tool/setup_platforms.sh` فقط برخی پلتفرم‌ها ساخته می‌شوند. در ویندوز اسکریپت را در Git Bash یا WSL اجرا کنید.
+## 🧡 چرا PostBox؟
 
-## 🚀 انتشار
+<table dir="rtl">
+<tr>
+<td width="33%" valign="top">
 
-۱. `tool/bump_version.sh 1.0.1` و افزودن بخشی به `CHANGELOG.md`.
-۲. کامیت، سپس `git tag v1.0.1 && git push origin main v1.0.1`.
-۳. گردش‌کار **Release** نصب‌کننده ویندوز، دیسک‌ایمیج macOS، بسته‌های `.deb` و AppImage لینوکس را می‌سازد، `SHA256SUMS.txt` را می‌نویسد و انتشار GitHub را منتشر می‌کند.
-۴. APK اندروید را خودتان بسازید و در همان انتشار، مایکت و بازار بارگذاری کنید.
+### 🔒 خصوصی به‌صورت پیش‌فرض
+کالکشن‌ها، تاریخچه، کوکی‌ها و محیط‌ها در یک دیتابیس **روی دستگاه خودتان** می‌مانند. رمزها و توکن‌ها در Keystore سیستم ذخیره می‌شوند، روی صفحه پنهان‌اند و مگر خودتان بخواهید در خروجی‌ها نمی‌آیند.
 
-## ⚠️ محدودیت‌های شناخته‌شده
+</td>
+<td width="33%" valign="top">
 
-- HTTP/3 پشتیبانی نمی‌شود؛ HTTP/2 اختیاری و فقط برای https بدون پروکسی است.
-- OAuth 2.0 فقط Authorization Code با PKCE را پوشش می‌دهد.
-- پیش‌نمایش صوت و تصویر و اعتبارسنجی JSON-Schema وجود ندارد.
-- ساخت‌های ویندوز و macOS هنوز امضا یا notarize نشده‌اند. در macOS میان‌برهای پیش‌فرض با <kbd>Ctrl</kbd> هستند، نه <kbd>Cmd</kbd>؛ از **تنظیمات ← میان‌برها** عوض‌شان کنید.
+### ⚡ سریع، حتی با پاسخ‌های حجیم
+برنامه‌ی بومی است، نه یک صفحه‌ی وب داخل پنجره. پاسخ‌های بزرگ JSON و HTML با نمایشگر مجازی نشان داده می‌شوند؛ یک پاسخ ۱۰ مگابایتی به‌جای هنگ کردن، روان اسکرول می‌شود.
 
-فهرست کامل: [`docs/fa/PROJECT_STATUS.md`](docs/fa/PROJECT_STATUS.md).
+</td>
+<td width="33%" valign="top">
 
-## 📚 مستندات و مشارکت
+### 🌍 یک برنامه برای همه‌ی صفحه‌ها
+همان برنامه روی دسکتاپ و موبایل، با چیدمان مخصوص هرکدام. رابط کاملاً **فارسی و انگلیسی** با چیدمان واقعی راست‌به‌چپ و ارقام فارسی.
 
-مستندات: [`docs/fa/`](docs/fa) (فارسی) و [`docs/`](docs) (انگلیسی). برای مشارکت [`CONTRIBUTING.md`](CONTRIBUTING.md) و برای گزارش مشکل امنیتی [`SECURITY.md`](SECURITY.md) را بخوانید.
+</td>
+</tr>
+</table>
 
-## 📄 مجوز
+---
 
-[MIT](LICENSE) © Uniqueone.
+## 📸 نگاهی به داخل برنامه
 
-<p align="center">
-  <sub>ساخته شده توسط <a href="https://github.com/ghaderi0x"><b>A.M Ghaderi</b></a></sub>
-</p>
+<table dir="rtl">
+<tr>
+<td width="50%"><img src="docs/screenshots/response-inspector.png" alt="بررسی پاسخ با JSON tree و نمودار زمان‌بندی"><br><sub><b>بررسی پاسخ</b>: زیبا، خام، تفاوت، JSON tree و نمودار زمان‌بندی</sub></td>
+<td width="50%"><img src="docs/screenshots/desktop-light-fa.png" alt="رابط فارسی راست‌به‌چپ با تم روشن"><br><sub><b>فارسی و RTL</b>: چیدمان واقعی راست‌به‌چپ، نه یک آینه‌ی ساده</sub></td>
+</tr>
+<tr>
+<td width="50%"><img src="docs/screenshots/runner.png" alt="اجرای دسته‌ای کالکشن با نمودار نتایج"><br><sub><b>اجرای کالکشن (Runner)</b>: تکرار، اجرای موازی، فایل داده‌ی CSV/JSON</sub></td>
+<td width="50%"><img src="docs/screenshots/insights.png" alt="صفحه‌ی Insights با نمودار تأخیر و نتایج"><br><sub><b>Insights</b>: تأخیر، نتایج و کندترین endpointها از روی تاریخچه</sub></td>
+</tr>
+<tr>
+<td width="50%"><img src="docs/screenshots/command-palette.png" alt="پالت فرمان"><br><sub><b>پالت فرمان</b> (<kbd>Ctrl</kbd>+<kbd>K</kbd>): پرش سریع به هر جا</sub></td>
+<td width="50%"><img src="docs/screenshots/themes.png" alt="شش تم"><br><sub><b>شش تم</b> از جمله کنتراست بالا، و رنگ تأکید دلخواه</sub></td>
+</tr>
+</table>
 
 </div>
+
+<p align="center">
+  <img src="docs/screenshots/phone-request.png" alt="درخواست در اندروید" width="22%">
+  &nbsp;
+  <img src="docs/screenshots/phone-response.png" alt="پاسخ در اندروید" width="22%">
+  &nbsp;
+  <img src="docs/screenshots/phone-menu.png" alt="منو در اندروید" width="22%">
+  &nbsp;
+  <img src="docs/screenshots/html-preview.png" alt="پیش‌نمایش پاسخ HTML" width="22%">
+</p>
+<p align="center"><sub>برای موبایل هم ساخته شده: API را از روی مبل تست کنید یا یک دستور cURL را مستقیم به PostBox بفرستید.</sub></p>
+
+---
+
+<div dir="rtl">
+
+## ✨ امکانات
+
+<table dir="rtl">
+<tr>
+<td width="50%" valign="top">
+
+**ارسال هر نوع درخواست**
+- همه‌ی متدهای HTTP، پارامتر و هدر با کلید روشن/خاموش
+- بدنه‌ی JSON، متن، فرم، multipart، فایل باینری و GraphQL
+- Server-Sent Events و WebSocket
+- HTTP/2، کوکی‌جار، کنترل ریدایرکت، timeout و پروکسی
+- CA سفارشی و گواهی کلاینت (mTLS)
+
+**احراز هویت**
+- Basic، Bearer و API Key
+- OAuth 2.0 با Authorization Code + PKCE و refresh
+- ارث‌بری هدر و احراز هویت از پوشه یا کالکشن
+
+**سازمان‌دهی**
+- کالکشن، پوشه، علاقه‌مندی، قالب و جست‌وجو
+- چند ورک‌اسپیس، هرکدام با دیتابیس جدا
+- تب‌های قابل جابه‌جایی که بعد از ری‌استارت برمی‌گردند
+
+</td>
+<td width="50%" valign="top">
+
+**درک بهتر پاسخ‌ها**
+- نمای زیبا، خام و تفاوت (diff)، JSON tree با کپی JSONPath
+- وضعیت، زمان، حجم، هدرها، کوکی‌ها و نمودار زمان‌بندی
+- پاسخ HTML به شکل یک صفحه‌ی امن شبیه مرورگر
+- ذخیره در فایل و کپی به‌صورت cURL
+
+**تست و خودکارسازی**
+- Assertion روی وضعیت، هدر، بدنه، JSONPath و مدت‌زمان
+- متغیر در همه‌ی سطح‌ها: سراسری، کالکشن، پوشه، درخواست و محیط
+- زنجیره‌ی درخواست‌ها، اجرای کامل کالکشن و تکرار با داده‌ی CSV/JSON
+- یک زبان اسکریپت کوچک و ایزوله برای قبل/بعد از درخواست
+- گزارش Markdown و JSON
+
+**وارد و صادر کردن**
+- ایمپورت cURL، Postman، OpenAPI (JSON) و فایل PostBox
+- خروجی cURL، Postman و PostBox
+
+</td>
+</tr>
+</table>
+
+شش تم · رنگ تأکید دلخواه · چگالی فشرده یا راحت · تغییر اندازه‌ی متن · کاهش حرکت · میان‌بر کیبورد قابل تغییر.
+
+---
+
+## 📦 دانلود
+
+آخرین نسخه را از **[GitHub Releases](https://github.com/ghaderi0x/PostBox/releases/latest)** بگیرید. هر نسخه یک فایل `SHA256SUMS.txt` دارد تا صحت فایل را بررسی کنید.
+
+| پلتفرم | فایل | توضیح |
+|---|---|---|
+| 🪟 **ویندوز** ۱۰ / ۱۱ | `PostBox-<version>-windows-setup.exe` | نصاب. هنوز امضا نشده؛ اگر SmartScreen هشدار داد *More info ← Run anyway* را بزنید. |
+| 🍎 **مک** | `PostBox-<version>-macos.dmg` | به *Applications* بکشید. هنوز notarize نشده؛ بار اول راست‌کلیک ← *Open*. |
+| 🐧 **لینوکس** (Debian / Ubuntu) | `postbox_<version>_amd64.deb` | `sudo apt install ./postbox_<version>_amd64.deb` |
+| 🐧 **لینوکس** (همه) | `PostBox-<version>-x86_64.AppImage` | `chmod +x PostBox-*.AppImage && ./PostBox-*.AppImage` |
+| 🤖 **اندروید** | `PostBox-<version>.apk` | در **مایکت** و **کافه‌بازار** هم موجود است. |
+
+> **لینوکس:** برای ذخیره‌ی ماندگار رمزها یک سرویس keyring (GNOME Keyring یا KWallet) نصب کنید. بدون آن رمزها فقط در حافظه می‌مانند و برنامه به شما اطلاع می‌دهد.
+
+### به‌روزرسانی
+PostBox هنگام شروع، آخرین نسخه را از GitHub می‌پرسد و یادداشت‌های نسخه را با دکمه‌های **به‌روزرسانی**، **بعداً** و **رد کردن این نسخه** نشان می‌دهد. فایل دانلودشده با SHA-256 همان نسخه چک می‌شود و در صورت مغایرت رد می‌شود. می‌توانید این بررسی را در **تنظیمات ← درباره** خاموش کنید؛ تنها اتصالی است که PostBox بدون درخواست شما برقرار می‌کند.
+
+---
+
+## 🚀 اولین درخواست در ۳۰ ثانیه
+
+1. PostBox را باز کنید و در تور کوتاه، تم و زبان را انتخاب کنید (اگر خواستید کالکشن نمونه را هم اضافه کنید).
+2. یک آدرس بنویسید و <kbd>Ctrl</kbd>+<kbd>Enter</kbd> را بزنید.
+3. با <kbd>Ctrl</kbd>+<kbd>S</kbd> آن را در یک کالکشن ذخیره کنید. تمام.
+
+از Postman می‌آیید؟ **Import** را باز کنید، فایل کالکشن را بیندازید، پیش‌نمایش را ببینید و وارد کنید.
+
+---
+
+## ⌨️ میان‌برها (دسکتاپ)
+
+| کار | میان‌بر | کار | میان‌بر |
+|---|---|---|---|
+| ارسال درخواست | <kbd>Ctrl</kbd>+<kbd>Enter</kbd> | تب جدید | <kbd>Ctrl</kbd>+<kbd>T</kbd> |
+| ذخیره | <kbd>Ctrl</kbd>+<kbd>S</kbd> | بستن تب | <kbd>Ctrl</kbd>+<kbd>W</kbd> |
+| پالت فرمان | <kbd>Ctrl</kbd>+<kbd>K</kbd> | تب بعدی / قبلی | <kbd>Ctrl</kbd>+<kbd>PgDn</kbd> / <kbd>PgUp</kbd> |
+
+همه‌ی آن‌ها در **تنظیمات ← کیبورد** قابل تغییرند.
+
+---
+
+## ❓ پرسش‌های متداول
+
+<details>
+<summary><b>آیا PostBox داده‌های من را جایی می‌فرستد؟</b></summary>
+
+خیر. حساب کاربری، سرور همگام‌سازی یا آنالیتیکس وجود ندارد. PostBox فقط با سرورهایی که در درخواست‌ها می‌نویسید، سرویس‌های OAuth که تنظیم می‌کنید و (اختیاری) GitHub برای بررسی به‌روزرسانی ارتباط می‌گیرد. [سیاست حریم خصوصی](docs/PRIVACY_POLICY.md) را ببینید.
+</details>
+
+<details>
+<summary><b>ایمپورت کالکشن از دیگران امن است؟</b></summary>
+
+بله، این موضوع در طراحی لحاظ شده. ایمپورت اول پیش‌نمایش داده می‌شود، اسکریپت‌های داخل فایل‌ها **هرگز** وارد یا اجرا نمی‌شوند و مسیر فایل‌های محلی داخل فایل‌ها **حذف** می‌شود تا یک کالکشن نتواند فایل‌های دیسک شما را آپلود کند.
+</details>
+
+<details>
+<summary><b>داده‌هایم کجا ذخیره می‌شود؟</b></summary>
+
+در پروفایل کاربری شما، در یک فایل SQLite برای هر ورک‌اسپیس. رمزها در Keystore سیستم‌عامل‌اند. خود فایل دیتابیس رمزگذاری نشده؛ روی سیستم‌های اشتراکی از رمزگذاری دیسک استفاده کنید. **تنظیمات ← داده و حریم خصوصی ← پاک کردن داده‌های محلی** همه‌چیز را پاک می‌کند.
+</details>
+
+<details>
+<summary><b>چه چیزهایی پشتیبانی نمی‌شود؟</b></summary>
+
+HTTP/3، gRPC، پیش‌نمایش صوت/تصویر و اعتبارسنجی JSON-schema. OAuth 2.0 فقط Authorization Code با PKCE را پوشش می‌دهد. HTTP/2 به‌صورت اختیاری فعال می‌شود.
+</details>
+
+<details>
+<summary><b>اسکریپت‌های Postman را می‌توانم استفاده کنم؟</b></summary>
+
+مستقیم نه. PostBox به‌جای جاسازی JavaScript، یک [زبان اسکریپت](docs/SCRIPTING.md) کوچک و ایزوله‌ی خودش را دارد؛ پس اسکریپت‌ها باید بازنویسی شوند. بقیه‌ی محتوای کالکشن Postman وارد می‌شود.
+</details>
+
+---
+
+## 🤝 مشارکت و پشتیبانی
+
+باگ یا ایده‌ای دارید؟ [یک issue باز کنید](https://github.com/ghaderi0x/PostBox/issues). می‌خواهید ببینید چطور ساخته شده یا pull request بفرستید؟ از **[راهنمای توسعه‌دهنده](DEVELOPERS.md)** (انگلیسی) و [CONTRIBUTING.md](CONTRIBUTING.md) شروع کنید. مشکلات امنیتی: [SECURITY.md](SECURITY.md).
+
+اگر PostBox وقتتان را کم می‌کند، یک ⭐ روی ریپو به دیده شدن آن کمک می‌کند.
+
+</div>
+
+<p align="center">
+  <sub>MIT © Uniqueone · ساخته‌ی <a href="https://github.com/ghaderi0x"><b>A.M Ghaderi</b></a> · <a href="docs/THIRD_PARTY_NOTICES.md">اعلان‌های نرم‌افزارهای ثالث</a></sub>
+</p>

@@ -170,7 +170,7 @@ class _UpdateCardState extends State<_UpdateCard> {
       if (!mounted) return;
       setState(() {
         _phase = _Phase.failed;
-        _error = e.message == 'checksum'
+        _error = (e.message == 'checksum' || e.message == 'nochecksum')
             ? context.t('update.checksum')
             : context.t('update.failed');
       });

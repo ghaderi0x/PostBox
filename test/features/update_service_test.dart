@@ -130,8 +130,21 @@ void main() {
   group('download safety', () {
     test('only https on GitHub hosts', () {
       expect(
-        UpdateService.isTrustedDownloadUrl('https://github.com/a/b/c.exe'),
+        UpdateService.isTrustedDownloadUrl(
+          'https://github.com/ghaderi0x/PostBox/releases/download/v1/a.exe',
+        ),
         isTrue,
+      );
+      // Another repository on GitHub is not this project.
+      expect(
+        UpdateService.isTrustedDownloadUrl('https://github.com/a/b/c.exe'),
+        isFalse,
+      );
+      expect(
+        UpdateService.isTrustedDownloadUrl(
+          'https://raw.githubusercontent.com/a/b/main/x',
+        ),
+        isFalse,
       );
       expect(
         UpdateService.isTrustedDownloadUrl(

@@ -1,4 +1,3 @@
-import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 import 'dart:typed_data';
@@ -349,9 +348,10 @@ Future<void> main() async {
       ),
       cancel: token,
     );
-    expectLater(future, throwsA(isA<HttpFailure>()));
+    final failed = expectLater(future, throwsA(isA<HttpFailure>()));
     await Future<void>.delayed(const Duration(milliseconds: 300));
     token.cancel();
+    await failed;
     await Future<void>.delayed(const Duration(milliseconds: 300));
   });
 }

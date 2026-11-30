@@ -37,7 +37,7 @@ const Set<String> _connectionSpecific = <String>{
 
 /// Performs one request over HTTP/2 on a fresh TLS connection.
 ///
-/// Limits (documented in docs/ARCHITECTURE.md): one connection per request
+/// Limits (documented in DEVELOPERS.md, section 3.3): one connection per request
 /// (no multiplexing across requests), no server push, no proxy support, and
 /// the response body is streamed with the same size cap as HTTP/1.1.
 Future<RawExchange> http2Exchange({

@@ -60,7 +60,7 @@ abstract interface class CookiePersistence {
 
 /// RFC 6265 style cookie jar with size limits.
 ///
-/// Known simplifications (documented in docs/ARCHITECTURE.md): there is no
+/// Known simplifications (documented in DEVELOPERS.md, section 4): there is no
 /// public-suffix list, so a server may set a cookie for a registrable suffix
 /// such as `co.uk`; SameSite is stored but not enforced because an API client
 /// has no cross-site context.

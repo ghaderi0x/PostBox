@@ -76,6 +76,7 @@ ImportPlan parsePostmanCollection(String text) {
   var requests = 0;
   var unsupportedAuth = 0;
   var unsupportedBody = 0;
+  var droppedFilePaths = 0;
 
   /// Auth block of a collection, folder or request. Null when empty or
   /// unsupported (counted in [unsupportedAuth]).
@@ -195,10 +196,14 @@ ImportPlan parsePostmanCollection(String text) {
         form = asList(b['formdata']).map((f) {
           final m = asMap(f);
           final isFile = asString(m['type']) == 'file';
+          // A path from a file is never trusted: a crafted collection could
+          // point at ~/.ssh/id_rsa and upload it on Send. The field is kept
+          // but switched off and empty; the user picks the file again.
+          if (isFile) droppedFilePaths++;
           return KeyValue(
             key: asString(m['key']),
-            value: isFile ? asString(m['src']) : asString(m['value']),
-            enabled: !asBool(m['disabled'], false),
+            value: isFile ? '' : asString(m['value']),
+            enabled: isFile ? false : !asBool(m['disabled'], false),
             isFile: isFile,
           );
         }).toList();
@@ -322,6 +327,15 @@ ImportPlan parsePostmanCollection(String text) {
       ),
     );
   }
+  if (droppedFilePaths > 0) {
+    notes.add(
+      ImportNote(
+        NoteLevel.warning,
+        '$droppedFilePaths file field(s) were imported switched off without '
+        'their local path. Choose the file again to enable them.',
+      ),
+    );
+  }
   if (unsupportedBody > 0) {
     notes.add(
       ImportNote(
@@ -364,7 +378,7 @@ ImportPlan parsePostmanCollection(String text) {
 
 /// Exports one collection as Postman v2.1. Lossy: assertions, extractions and
 /// OAuth 2.0 settings have no equivalent and are dropped (documented in
-/// docs/IMPORT_EXPORT.md). Secrets are blanked unless [includeSecrets].
+/// DEVELOPERS.md, section 3.6). Secrets are blanked unless [includeSecrets].
 Map<String, dynamic> exportPostmanCollection(
   ImportedCollection c, {
   bool includeSecrets = false,

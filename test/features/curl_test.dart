@@ -72,7 +72,9 @@ void main() {
       expect(r.bodyType, BodyType.multipart);
       expect(r.formFields.length, 2);
       expect(r.formFields[1].isFile, isTrue);
-      expect(r.formFields[1].value, '/tmp/a.png');
+      // The local path is never imported; the field is off until re-picked.
+      expect(r.formFields[1].value, '');
+      expect(r.formFields[1].enabled, isFalse);
     });
 
     test('basic auth via -u', () {

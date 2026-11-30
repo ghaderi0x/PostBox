@@ -83,8 +83,11 @@ class _WorkspaceViewState extends State<WorkspaceView> {
                       scrollDirection: Axis.horizontal,
                       buildDefaultDragHandles: false,
                       itemCount: s.tabs.length,
-                      onReorder: (o, n) =>
-                          context.read<WorkspaceCubit>().reorderTabs(o, n),
+                      // [n] is already adjusted for the removed item; the
+                      // cubit expects the older "insert before" convention.
+                      onReorderItem: (o, n) => context
+                          .read<WorkspaceCubit>()
+                          .reorderTabs(o, n > o ? n + 1 : n),
                       proxyDecorator: (child, index, animation) => Material(
                         color: Colors.transparent,
                         elevation: 2,

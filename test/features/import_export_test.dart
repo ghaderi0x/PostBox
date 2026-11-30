@@ -63,6 +63,8 @@ void main() {
       final up = col.nodes[1].request!;
       expect(up.bodyType, BodyType.multipart);
       expect(up.formFields[0].isFile, isTrue);
+      expect(up.formFields[0].value, isEmpty, reason: 'paths are not imported');
+      expect(up.formFields[0].enabled, isFalse);
       expect(up.auth.type, AuthType.none);
     });
 
@@ -199,6 +201,44 @@ void main() {
         text,
       ).collections.single.nodes.single.children.single.request!;
       expect(r.id, isNot('r1'));
+    });
+
+    test('local file paths are not imported', () {
+      final text = jsonEncode(<String, dynamic>{
+        'format': 'postbox',
+        'version': 1,
+        'collections': <dynamic>[
+          <String, dynamic>{
+            'name': 'C',
+            'nodes': <dynamic>[
+              <String, dynamic>{
+                'type': 'request',
+                'request': <String, dynamic>{
+                  'id': 'a',
+                  'name': 'up',
+                  'method': 'POST',
+                  'url': 'https://a.test',
+                  'bodyType': 'multipart',
+                  'formFields': <dynamic>[
+                    <String, dynamic>{
+                      'key': 'f',
+                      'value': '/home/me/.ssh/id_rsa',
+                      'isFile': true,
+                    },
+                  ],
+                },
+              },
+            ],
+          },
+        ],
+      });
+      final plan = parsePostBox(text);
+      final r = plan.collections.single.nodes.single.request!;
+      expect(r.formFields.single.isFile, isTrue);
+      expect(r.formFields.single.value, isEmpty);
+      expect(r.formFields.single.enabled, isFalse);
+      expect(jsonEncode(r.toJson()), isNot(contains('id_rsa')));
+      expect(plan.notes.any((n) => n.message.contains('file path')), isTrue);
     });
 
     test('opt-in export carries secrets', () {

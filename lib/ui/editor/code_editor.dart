@@ -69,7 +69,7 @@ TextDirection _directionOf(String text) {
 ///
 /// Not supported: code folding, virtualized rendering of very large text
 /// (use LinesView for read-only large content), multi-cursor. See
-/// docs/EDITOR.md.
+/// DEVELOPERS.md.
 class CodeEditor extends StatefulWidget {
   const CodeEditor({
     super.key,

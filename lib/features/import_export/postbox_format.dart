@@ -112,6 +112,7 @@ ImportPlan parsePostBox(String text) {
 
   var count = 0;
   var skippedScripts = 0;
+  var droppedFilePaths = 0;
 
   /// Imported scripts are never kept: PostBox does not run code that arrived
   /// from a file. Variables get fresh ids so secret storage is not shared.
@@ -157,9 +158,25 @@ ImportPlan parsePostBox(String text) {
         final r = RequestModel.fromJson(m['request']);
         if (r.preScript.trim().isNotEmpty) skippedScripts++;
         if (r.postScript.trim().isNotEmpty) skippedScripts++;
+        // Local file paths are never imported (a crafted file could point at
+        // a private key and upload it on Send). The fields stay, switched
+        // off and empty, so the user can pick the file again.
+        final binaryPath = r.bodyType == BodyType.binary && r.body.isNotEmpty;
+        droppedFilePaths += r.formFields.where((f) => f.isFile).length;
+        if (binaryPath) droppedFilePaths++;
         out.add(
           ImportedNode.request(
-            r.copyWith(id: newId(), preScript: '', postScript: ''),
+            r.copyWith(
+              id: newId(),
+              preScript: '',
+              postScript: '',
+              body: binaryPath ? '' : r.body,
+              formFields: r.formFields
+                  .map(
+                    (f) => f.isFile ? f.copyWith(value: '', enabled: false) : f,
+                  )
+                  .toList(),
+            ),
           ),
         );
       }
@@ -203,6 +220,15 @@ ImportPlan parsePostBox(String text) {
       ImportNote(
         NoteLevel.warning,
         '$skippedScripts script block(s) were not imported. PostBox never runs scripts that came from a file.',
+      ),
+    );
+  }
+  if (droppedFilePaths > 0) {
+    notes.add(
+      ImportNote(
+        NoteLevel.warning,
+        '$droppedFilePaths file path(s) were not imported. Choose the files '
+        'again to enable those fields.',
       ),
     );
   }

@@ -2,7 +2,6 @@ import 'dart:convert';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:postbox/features/collections/data/collection_repository.dart';
-import 'package:postbox/features/collections/domain/collection_models.dart';
 import 'package:postbox/features/environments/data/environment_repository.dart';
 import 'package:postbox/features/environments/domain/variables.dart';
 import 'package:postbox/features/history/data/history_repository.dart';

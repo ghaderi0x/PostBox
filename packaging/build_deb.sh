@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Builds a .deb from the Flutter Linux bundle. Unverified: run on Debian/Ubuntu
+# Builds a .deb from the Flutter Linux bundle. Built by the release workflow; to run it by hand use Debian/Ubuntu
 # after `flutter build linux --release`. Needs dpkg-deb.
 set -euo pipefail
 VERSION="${1:-1.0.0}"

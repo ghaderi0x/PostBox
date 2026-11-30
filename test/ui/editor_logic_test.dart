@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:postbox/core/design/presets.dart';
 import 'package:postbox/features/settings/domain/app_settings.dart';

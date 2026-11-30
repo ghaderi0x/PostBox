@@ -1,5 +1,16 @@
 # Changelog
 
+## Unreleased
+
+- Security: importers (Postman, cURL and PostBox files) no longer accept local file paths. File fields are imported switched off and empty, with a warning; the user picks the file again
+- Security: the in-app updater now refuses an installer when the release has no matching `SHA256SUMS.txt` entry (it used to install unverified), and only accepts https links into this repository or GitHub's release storage
+- Multipart uploads check the size limit before reading a file
+- OAuth loopback ignores requests that carry neither `code` nor `error`
+- Uncaught Flutter and platform errors are caught and logged instead of vanishing
+- Android: `allowBackup` is off, the app label is "PostBox", and release builds use the keystore from `android/key.properties` when it exists
+- CI and release workflows run `flutter analyze`; workflow permissions are read-only except for publishing
+- Documentation reduced to two READMEs (`README.md`, `DEVELOPERS.md`) plus SECURITY, CONTRIBUTING, privacy policy, script reference and release guide
+
 ## 1.0.0
 
 - New logo (`assets/branding/logo.png`) used everywhere: splash, header, menu, About, onboarding, launcher icons, Windows installer, Linux packages
@@ -53,7 +64,6 @@
 - Import/export: cURL, Postman v2.1, PostBox, OpenAPI JSON
 - Assertions, chaining, collection runner, SSE, WebSocket, GraphQL
 - Six themes, English and Persian (RTL), full settings
-- Not yet compiled or run; see `docs/PROJECT_STATUS.md`
 
 ## 0.1.0
 
