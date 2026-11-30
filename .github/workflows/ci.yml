@@ -3,6 +3,13 @@ on:
   push:
   pull_request:
 
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   check:
     runs-on: ubuntu-latest
@@ -17,7 +24,12 @@ jobs:
           if [ ! -d linux ]; then PLATFORMS=linux bash tool/setup_platforms.sh; fi
       - run: flutter pub get
       - run: dart format --output=none --set-exit-if-changed .
-      - run: flutter test
+      - run: flutter analyze
+      - run: flutter test --coverage
+      - uses: actions/upload-artifact@v4
+        with:
+          name: coverage
+          path: coverage/lcov.info
 
   build-linux:
     needs: check
@@ -30,7 +42,16 @@ jobs:
       - run: flutter config --enable-linux-desktop
       - run: if [ ! -d linux ]; then PLATFORMS=linux bash tool/setup_platforms.sh; fi
       - run: flutter pub get
-      - run: flutter build linux --release
+      # The sqlite3 package downloads a prebuilt library from GitHub during the
+      # build; that download fails now and then ("jwt:expired"), so try 3 times.
+      - name: Build linux
+        shell: bash
+        run: |
+          for attempt in 1 2 3; do
+            flutter build linux --release && exit 0
+            echo "Build attempt $attempt failed"; sleep 20
+          done
+          exit 1
       - uses: actions/upload-artifact@v4
         with:
           name: postbox-linux
@@ -48,7 +69,16 @@ jobs:
         shell: bash
         run: if [ ! -d windows ]; then PLATFORMS=windows bash tool/setup_platforms.sh; fi
       - run: flutter pub get
-      - run: flutter build windows --release
+      # The sqlite3 package downloads a prebuilt library from GitHub during the
+      # build; that download fails now and then ("jwt:expired"), so try 3 times.
+      - name: Build windows
+        shell: bash
+        run: |
+          for attempt in 1 2 3; do
+            flutter build windows --release && exit 0
+            echo "Build attempt $attempt failed"; sleep 20
+          done
+          exit 1
       - uses: actions/upload-artifact@v4
         with:
           name: postbox-windows
@@ -64,7 +94,16 @@ jobs:
       - run: flutter config --enable-macos-desktop
       - run: if [ ! -d macos ]; then PLATFORMS=macos bash tool/setup_platforms.sh; fi
       - run: flutter pub get
-      - run: flutter build macos --release
+      # The sqlite3 package downloads a prebuilt library from GitHub during the
+      # build; that download fails now and then ("jwt:expired"), so try 3 times.
+      - name: Build macos
+        shell: bash
+        run: |
+          for attempt in 1 2 3; do
+            flutter build macos --release && exit 0
+            echo "Build attempt $attempt failed"; sleep 20
+          done
+          exit 1
       - uses: actions/upload-artifact@v4
         with:
           name: postbox-macos
