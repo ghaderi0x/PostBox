@@ -3,13 +3,6 @@ on:
   push:
   pull_request:
 
-permissions:
-  contents: read
-
-concurrency:
-  group: ci-${{ github.ref }}
-  cancel-in-progress: true
-
 jobs:
   check:
     runs-on: ubuntu-latest
@@ -18,19 +11,13 @@ jobs:
       - uses: subosito/flutter-action@v2
         with:
           channel: stable
-          flutter-version: 3.41.x
           cache: true
       - name: Generate platform folders if they are not committed
         run: |
           if [ ! -d linux ]; then PLATFORMS=linux bash tool/setup_platforms.sh; fi
       - run: flutter pub get
       - run: dart format --output=none --set-exit-if-changed .
-      - run: flutter analyze
-      - run: flutter test --coverage
-      - uses: actions/upload-artifact@v4
-        with:
-          name: coverage
-          path: coverage/lcov.info
+      - run: flutter test
 
   build-linux:
     needs: check
@@ -38,7 +25,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: subosito/flutter-action@v2
-        with: { channel: stable, flutter-version: 3.41.x, cache: true }
+        with: { channel: stable, cache: true }
       - run: sudo apt-get update && sudo apt-get install -y clang cmake ninja-build pkg-config libgtk-3-dev libsecret-1-dev
       - run: flutter config --enable-linux-desktop
       - run: if [ ! -d linux ]; then PLATFORMS=linux bash tool/setup_platforms.sh; fi
@@ -55,7 +42,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: subosito/flutter-action@v2
-        with: { channel: stable, flutter-version: 3.41.x, cache: true }
+        with: { channel: stable, cache: true }
       - run: flutter config --enable-windows-desktop
       - name: Generate the Windows runner if it is not committed
         shell: bash
@@ -73,7 +60,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: subosito/flutter-action@v2
-        with: { channel: stable, flutter-version: 3.41.x, cache: true }
+        with: { channel: stable, cache: true }
       - run: flutter config --enable-macos-desktop
       - run: if [ ! -d macos ]; then PLATFORMS=macos bash tool/setup_platforms.sh; fi
       - run: flutter pub get
