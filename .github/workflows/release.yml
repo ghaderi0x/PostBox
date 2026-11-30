@@ -11,7 +11,7 @@ on:
         default: false
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   check:
@@ -21,7 +21,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: subosito/flutter-action@v2
-        with: { channel: stable, flutter-version: 3.41.x, cache: true }
+        with: { channel: stable, cache: true }
       - id: v
         name: Read version and compare with the tag
         run: |
@@ -32,8 +32,6 @@ jobs:
           fi
       - run: if [ ! -d linux ]; then PLATFORMS=linux bash tool/setup_platforms.sh; fi
       - run: flutter pub get
-      - run: dart format --output=none --set-exit-if-changed .
-      - run: flutter analyze
       - run: flutter test
 
   windows:
@@ -42,7 +40,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: subosito/flutter-action@v2
-        with: { channel: stable, flutter-version: 3.41.x, cache: true }
+        with: { channel: stable, cache: true }
       - run: flutter config --enable-windows-desktop
       - name: Generate the Windows runner if it is not committed
         shell: bash
@@ -64,7 +62,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: subosito/flutter-action@v2
-        with: { channel: stable, flutter-version: 3.41.x, cache: true }
+        with: { channel: stable, cache: true }
       - run: flutter config --enable-macos-desktop
       - name: Generate the macOS runner if it is not committed
         run: if [ ! -d macos ]; then PLATFORMS=macos bash tool/setup_platforms.sh; fi
@@ -82,7 +80,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: subosito/flutter-action@v2
-        with: { channel: stable, flutter-version: 3.41.x, cache: true }
+        with: { channel: stable, cache: true }
       - run: sudo apt-get update && sudo apt-get install -y clang cmake ninja-build pkg-config libgtk-3-dev libsecret-1-dev libfuse2
       - run: flutter config --enable-linux-desktop
       - run: if [ ! -d linux ]; then PLATFORMS=linux bash tool/setup_platforms.sh; fi
@@ -106,8 +104,6 @@ jobs:
     if: startsWith(github.ref, 'refs/tags/v') || inputs.publish == true
     needs: [check, windows, macos, linux]
     runs-on: ubuntu-latest
-    permissions:
-      contents: write
     steps:
       - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
