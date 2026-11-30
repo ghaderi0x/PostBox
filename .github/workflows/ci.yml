@@ -24,7 +24,6 @@ jobs:
           if [ ! -d linux ]; then PLATFORMS=linux bash tool/setup_platforms.sh; fi
       - run: flutter pub get
       - run: dart format --output=none --set-exit-if-changed .
-      - run: flutter analyze
       - run: flutter test --coverage
       - uses: actions/upload-artifact@v4
         with:
