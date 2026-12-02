@@ -32,9 +32,6 @@
   <img src="docs/media/demo.gif" alt="PostBox در عمل" width="880">
 </p>
 
-<p align="center">
-  <img src="docs/screenshots/hero-desktop-dark.png" alt="PostBox روی دسکتاپ با تم تیره" width="880">
-</p>
 
 ---
 
@@ -86,16 +83,6 @@
 
 </div>
 
-<p align="center">
-  <img src="docs/screenshots/phone-request.png" alt="درخواست در اندروید" width="22%">
-  &nbsp;
-  <img src="docs/screenshots/phone-response.png" alt="پاسخ در اندروید" width="22%">
-  &nbsp;
-  <img src="docs/screenshots/phone-menu.png" alt="منو در اندروید" width="22%">
-  &nbsp;
-  <img src="docs/screenshots/html-preview.png" alt="پیش‌نمایش پاسخ HTML" width="22%">
-</p>
-<p align="center"><sub>برای موبایل هم ساخته شده: API را از روی مبل تست کنید یا یک دستور cURL را مستقیم به PostBox بفرستید.</sub></p>
 
 ---
 
