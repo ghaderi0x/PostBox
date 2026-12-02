@@ -82,16 +82,6 @@ The same app on desktop and phone, with layouts made for each. Full **English an
 </tr>
 </table>
 
-<p align="center">
-  <img src="docs/screenshots/phone-request.png" alt="Request on Android" width="22%">
-  &nbsp;
-  <img src="docs/screenshots/phone-response.png" alt="Response on Android" width="22%">
-  &nbsp;
-  <img src="docs/screenshots/phone-menu.png" alt="Menu on Android" width="22%">
-  &nbsp;
-  <img src="docs/screenshots/html-preview.png" alt="HTML response preview" width="22%">
-</p>
-<p align="center"><sub>Built for the phone too: test an API from the sofa, share a cURL command straight into PostBox.</sub></p>
 
 ---
 
