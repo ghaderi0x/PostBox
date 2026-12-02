@@ -32,9 +32,6 @@
   <img src="docs/media/demo.gif" alt="PostBox in action" width="880">
 </p>
 
-<p align="center">
-  <img src="docs/screenshots/hero-desktop-dark.png" alt="PostBox on desktop, dark theme" width="880">
-</p>
 
 ---
 
