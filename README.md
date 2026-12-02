@@ -67,7 +67,7 @@ The same app on desktop and phone, with layouts made for each. Full **English an
 <table>
 <tr>
 <td width="50%"><img src="docs/screenshots/response-inspector.png" alt="Response inspector with JSON tree and timing waterfall"><br><sub><b>Response inspector</b>: pretty, raw, diff, JSON tree, timing waterfall</sub></td>
-<td width="50%"><img src="docs/screenshots/desktop-light-fa.png" alt="Persian right-to-left interface, light theme"><br><sub><b>Persian & RTL</b>: a real right-to-left layout, not a mirrored afterthought</sub></td>
+<td width="50%"><img src="docs/screenshots/desktop-dark-fa.png" alt="Persian right-to-left interface, light theme"><br><sub><b>Persian & RTL</b>: a real right-to-left layout, not a mirrored afterthought</sub></td>
 </tr>
 <tr>
 <td width="50%"><img src="docs/screenshots/runner.png" alt="Collection runner with results chart"><br><sub><b>Collection runner</b>: iterations, parallel runs, CSV/JSON data files</sub></td>
