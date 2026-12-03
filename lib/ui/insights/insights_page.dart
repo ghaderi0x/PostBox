@@ -5,10 +5,9 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../core/design/tokens.dart';
 import '../../core/design/typography.dart';
-import '../../core/util/format.dart';
+import '../widgets/fmt_context.dart';
 import '../../features/history/application/history_cubit.dart';
 import '../../features/history/domain/history_models.dart';
-import '../../features/settings/application/settings_cubit.dart';
 import '../../l10n/strings.dart';
 import '../widgets/charts.dart';
 import '../widgets/common.dart';
@@ -142,9 +141,7 @@ class _Body extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final c = context.colors;
-    final fmt = Fmt(
-      persianDigits: context.watch<SettingsCubit>().state.persianDigits,
-    );
+    final fmt = fmtFor(context);
     final st = HistoryStats(entries);
 
     Widget stat(String label, String value, Color color) => Expanded(
