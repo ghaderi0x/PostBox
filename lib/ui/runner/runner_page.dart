@@ -4,11 +4,10 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../core/design/tokens.dart';
 import '../../core/design/typography.dart';
 import '../../core/platform/file_service.dart';
-import '../../core/util/format.dart';
+import '../widgets/fmt_context.dart';
 import '../../features/collections/application/collections_cubit.dart';
 import '../../features/runner/application/runner_cubit.dart';
 import '../../features/runner/domain/run_data.dart';
-import '../../features/settings/application/settings_cubit.dart';
 import '../../l10n/strings.dart';
 import '../widgets/charts.dart';
 import '../widgets/common.dart';
@@ -65,8 +64,7 @@ class _RunnerPageState extends State<RunnerPage> {
     final col = context.read<CollectionsCubit>().state.collection(
       widget.collectionId,
     );
-    final settings = context.watch<SettingsCubit>().state;
-    final fmt = Fmt(persianDigits: settings.persianDigits);
+    final fmt = fmtFor(context);
     final total = context
         .read<RunnerCubit>()
         .requestsOf(widget.collectionId)
@@ -401,9 +399,7 @@ class _RunCharts extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final c = context.colors;
-    final fmt = Fmt(
-      persianDigits: context.watch<SettingsCubit>().state.persianDigits,
-    );
+    final fmt = fmtFor(context);
     final timed = state.results
         .where((r) => r.durationMs != null)
         .toList(growable: false);
