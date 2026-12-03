@@ -9,7 +9,7 @@ import '../../core/design/shapes.dart';
 import '../../core/design/tokens.dart';
 import '../../core/design/typography.dart';
 import '../../core/platform/platform_info.dart';
-import '../../core/util/format.dart';
+import '../widgets/fmt_context.dart';
 import '../../features/settings/application/settings_cubit.dart';
 import '../../features/update/update_service.dart';
 import '../../l10n/strings.dart';
@@ -207,9 +207,7 @@ class _UpdateCardState extends State<_UpdateCard> {
   @override
   Widget build(BuildContext context) {
     final c = context.colors;
-    final fmt = Fmt(
-      persianDigits: context.watch<SettingsCubit>().state.persianDigits,
-    );
+    final fmt = fmtFor(context);
     final busy = _phase == _Phase.downloading || _phase == _Phase.launching;
     final isAndroid = isAndroidPlatform;
     final asset = _asset;
@@ -375,11 +373,9 @@ class _UpdateCardState extends State<_UpdateCard> {
             _phase == _Phase.launching
                 ? context.t('update.installing')
                 : context.t('update.downloading', <String>[
-                    Fmt(
-                      persianDigits: context
-                          .read<SettingsCubit>()
-                          .state
-                          .persianDigits,
+                    fmtFor(
+                      context,
+                      listen: false,
                     ).integer((_progress * 100).round()),
                   ]),
             textAlign: TextAlign.center,
