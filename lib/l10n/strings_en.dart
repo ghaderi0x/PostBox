@@ -363,7 +363,7 @@ const Map<String, String> enStrings = <String, String>{
   'settings.languageLabel': 'Language',
   'settings.persianDigits': 'Persian digits',
   'settings.persianDigitsHelp':
-      'Show numbers such as status codes and sizes with Persian digits.',
+      'In the Persian interface, show numbers such as status codes and sizes with Persian digits. The English interface always uses Latin digits.',
   'settings.jalali': 'Jalali dates',
   'settings.jalaliHelp': 'Show history dates in the Jalali calendar.',
   'settings.fontScale': 'Text size',
