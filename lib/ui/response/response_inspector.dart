@@ -10,12 +10,12 @@ import '../../core/design/tokens.dart';
 import '../../core/design/typography.dart';
 import '../../core/platform/file_service.dart';
 import '../../core/util/format.dart';
+import '../widgets/fmt_context.dart';
 import '../../core/util/redact.dart';
 import '../../features/http/application/request_executor.dart';
 import '../../features/http/domain/http_engine.dart';
 import '../../features/testing/domain/line_diff.dart';
 import '../../features/requests/domain/request_models.dart';
-import '../../features/settings/application/settings_cubit.dart';
 import '../../features/workspace/application/workspace_cubit.dart';
 import '../../l10n/strings.dart';
 import '../editor/code_editor_controller.dart';
@@ -326,8 +326,7 @@ class _ResultViewState extends State<_ResultView>
   }
 
   Fmt _fmt(BuildContext context) {
-    final s = context.watch<SettingsCubit>().state;
-    return Fmt(persianDigits: s.persianDigits, jalali: s.jalaliDates);
+    return fmtFor(context);
   }
 }
 
@@ -408,9 +407,7 @@ class _BodyViewState extends State<_BodyView> {
   Widget build(BuildContext context) {
     final r = widget.result;
     final c = context.colors;
-    final fmt = Fmt(
-      persianDigits: context.watch<SettingsCubit>().state.persianDigits,
-    );
+    final fmt = fmtFor(context);
 
     if (widget.kind == _Kind.image) {
       return InteractiveViewer(
