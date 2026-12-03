@@ -1,11 +1,9 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../core/design/tokens.dart';
 import '../../core/design/typography.dart';
-import '../../core/util/format.dart';
+import '../widgets/fmt_context.dart';
 import '../../features/http/domain/http_engine.dart';
-import '../../features/settings/application/settings_cubit.dart';
 import '../../l10n/strings.dart';
 import '../widgets/charts.dart';
 import '../widgets/common.dart';
@@ -19,9 +17,7 @@ class TimelineView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final c = context.colors;
-    final fmt = Fmt(
-      persianDigits: context.watch<SettingsCubit>().state.persianDigits,
-    );
+    final fmt = fmtFor(context);
     final t = result.timings;
     final total = result.duration.inMicroseconds <= 0
         ? 1
