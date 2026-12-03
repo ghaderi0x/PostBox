@@ -10,7 +10,8 @@ const String kPersianFont = 'Vazirmatn';
 const String kMonoFont = 'JetBrainsMono';
 
 /// Contains only the ten ASCII digits, drawn with Persian shapes (derived
-/// from Vazirmatn). Placed first in the font list when Persian digits are on,
+/// from Vazirmatn). Placed first in the font list when Persian digits are on
+/// and the interface is Persian,
 /// so every number in normal UI text shows Persian digits while all other
 /// characters fall through to the UI font. Code and URLs keep Latin digits.
 const String kDigitsFont = 'PostBoxDigits';
@@ -34,8 +35,11 @@ ThemeData buildTheme({
   );
   final baseFamily = persianUi ? kPersianFont : kUiFont;
   final baseFallback = persianUi ? <String>[kUiFont] : <String>[kPersianFont];
-  final family = settings.persianDigits ? kDigitsFont : baseFamily;
-  final fallback = settings.persianDigits
+  // Persian digit shapes only make sense in a Persian interface; an English
+  // interface always shows Latin digits.
+  final persianDigits = settings.persianDigits && persianUi;
+  final family = persianDigits ? kDigitsFont : baseFamily;
+  final fallback = persianDigits
       ? <String>[baseFamily, ...baseFallback]
       : baseFallback;
 
