@@ -5,7 +5,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../core/design/tokens.dart';
 import '../../core/design/typography.dart';
-import '../../core/util/format.dart';
+import '../widgets/fmt_context.dart';
 import '../../core/util/ids.dart';
 import '../../features/history/application/history_cubit.dart';
 import '../../features/history/domain/history_models.dart';
@@ -39,10 +39,7 @@ class HistoryPanel extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final settings = context.watch<SettingsCubit>().state;
-    final fmt = Fmt(
-      persianDigits: settings.persianDigits,
-      jalali: settings.jalaliDates,
-    );
+    final fmt = fmtFor(context);
     final c = context.colors;
     return BlocBuilder<HistoryCubit, HistoryState>(
       builder: (context, s) {
