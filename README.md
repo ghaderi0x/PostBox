@@ -143,7 +143,7 @@ Grab the latest build from **[GitHub Releases](https://github.com/ghaderi0x/Post
 | 🍎 **macOS** | `PostBox-<version>-macos.dmg` | Drag to *Applications*. Not notarised yet: on first launch right-click → *Open*. |
 | 🐧 **Linux** (Debian / Ubuntu) | `postbox_<version>_amd64.deb` | `sudo apt install ./postbox_<version>_amd64.deb` |
 | 🐧 **Linux** (any) | `PostBox-<version>-x86_64.AppImage` | `chmod +x PostBox-*.AppImage && ./PostBox-*.AppImage` |
-| 🤖 **Android** | `PostBox-<version>.apk` | Also on **Myket** and **Cafe Bazaar**. |
+| 🤖 **Android** | `PostBox-<version>_android.apk` | Not signed yet, so your phone may warn |
 
 > **Linux:** install a keyring service (GNOME Keyring or KWallet) so PostBox can store secrets between sessions. Without one, secrets stay in memory and the app tells you so.
 
